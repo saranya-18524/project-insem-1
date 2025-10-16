@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KL University Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    .product-list {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .product-card {
+      border: 1px solid #ccc;
+      padding: 15px;
+      width: 200px;
+      cursor: pointer;
+      border-radius: 6px;
+      box-shadow: 2px 2px 6px #aaa;
+      transition: box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+      box-shadow: 4px 4px 12px #666;
+    }
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .popup-content {
+      background-color: white;
+      padding: 20px;
+      width: 320px;
+      border-radius: 8px;
+      position: relative;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .close-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      border: none;
+      background: none;
+      font-size: 18px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #333;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 4px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h1>KL University Store</h1>
+
+  <div class="product-list" id="productList">
+    <!-- Product cards will be injected here -->
+  </div>
+
+  <!-- Popup -->
+  <div id="popup" class="popup-overlay" style="display:none;">
+    <div class="popup-content">
+      <button class="close-btn" id="closeBtn">X</button>
+      <h2 id="popupName"></h2>
+      <img id="popupImage" src="" alt="" />
+      <p id="popupDescription"></p>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: 'Laptop',
+        price: '$999',
+        shortDescription: 'High-performance laptop.',
+        fullDescription: 'A powerful laptop with 16GB RAM, 512GB SSD, and Intel i7 processor. Ideal for students and professionals.',
+        image: 'https://via.placeholder.com/300x200?text=Laptop'
+      },
+      {
+        id: 2,
+        name: 'Headphones',
+        price: '$199',
+        shortDescription: 'Noise-cancelling headphones.',
+        fullDescription: 'Wireless headphones with active noise cancellation, 40-hour battery life, and crystal-clear audio.',
+        image: 'https://via.placeholder.com/300x200?text=Headphones'
+      },
+      {
+        id: 3,
+        name: 'Smartphone',
+        price: '$699',
+        shortDescription: 'Latest smartphone model.',
+        fullDescription: 'Features a 6.5-inch OLED display, 128GB storage, and triple-lens camera system.',
+        image: 'https://via.placeholder.com/300x200?text=Smartphone'
+      }
+    ];
+
+    const productListEl = document.getElementById('productList');
+    const popupEl = document.getElementById('popup');
+    const popupName = document.getElementById('popupName');
+    const popupImage = document.getElementById('popupImage');
+    const popupDescription = document.getElementById('popupDescription');
+    const closeBtn = document.getElementById('closeBtn');
+
+    // Create product cards
+    products.forEach(product => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <h3>${product.name}</h3>
+        <p>${product.price}</p>
+        <p>${product.shortDescription}</p>
+      `;
+      card.addEventListener('click', () => {
+        popupName.textContent = product.name;
+        popupImage.src = product.image;
+        popupImage.alt = product.name;
+        popupDescription.textContent = product.fullDescription;
+        popupEl.style.display = 'flex';
+      });
+      productListEl.appendChild(card);
+    });
+
+    closeBtn.addEventListener('click', () => {
+      popupEl.style.display = 'none';
+    });
+
+    // Optional: close popup when clicking outside content
+    popupEl.addEventListener('click', (e) => {
+      if (e.target === popupEl) {
+        popupEl.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
